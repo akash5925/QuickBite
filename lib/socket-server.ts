@@ -11,7 +11,7 @@ import "server-only"
 export async function emitSocketEvent(room: string, event: string, data: unknown) {
   const baseUrl =
     process.env.NODE_ENV === "production"
-      ? "https://capstone-project-mu-wine.vercel.app"
+      ? process.env.NEXTAUTH_URL || process.env.VERCEL_URL || "https://quick-bite-beige.vercel.app"
       : process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"
 
   const url = new URL("/api/sse/emit", baseUrl)

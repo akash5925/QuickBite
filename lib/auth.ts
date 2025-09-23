@@ -22,10 +22,6 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
           prompt: "consent",
           access_type: "offline",
           response_type: "code",
-          redirect_uri:
-            process.env.NODE_ENV === "production"
-              ? "https://quick-bite-beige.vercel.app/api/auth/callback/google"
-              : undefined,
         },
       },
     }),

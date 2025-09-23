@@ -32,7 +32,7 @@ export default function socketHandler(req: NextApiRequest, res: NextApiResponseW
       cors: {
         origin:
           process.env.NODE_ENV === "production"
-            ? ["https://capstone-project-mu-wine.vercel.app"] // Restricted CORS for production security
+            ? [process.env.NEXTAUTH_URL || process.env.VERCEL_URL || "https://quick-bite-beige.vercel.app"]
             : "*",
         methods: ["GET", "POST"],
       },
