@@ -26,10 +26,10 @@ export default async function DriverDashboard() {
 
   if (!driver) {
     return (
-      <div className="flex items-center justify-center min-h-screen bg-gray-900 text-white">
-        <div className="text-center">
-          <h1 className="text-2xl font-bold mb-2">Driver Profile Not Found</h1>
-          <p className="text-gray-400">Please complete your driver profile setup.</p>
+      <div className="flex items-center justify-center min-h-screen hero-gradient">
+        <div className="text-center glass-effect p-12 rounded-3xl elegant-shadow">
+          <h1 className="text-4xl font-serif font-bold text-foreground mb-6">Driver Profile Not Found</h1>
+          <p className="text-muted-foreground text-xl">Please complete your driver profile setup.</p>
         </div>
       </div>
     )

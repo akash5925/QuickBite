@@ -302,8 +302,8 @@ export function DriverDashboardContent({ initialDriver, initialStats, initialOrd
     return (
       <div className="flex items-center justify-center h-full">
         <div className="text-center">
-          <h2 className="text-3xl font-serif font-bold text-muted-foreground mb-4">Driver Profile Not Found</h2>
-          <p className="text-muted-foreground text-lg">Please contact support to set up your driver profile.</p>
+          <h2 className="text-4xl font-serif font-bold text-foreground mb-6">Driver Profile Not Found</h2>
+          <p className="text-muted-foreground text-xl">Please contact support to set up your driver profile.</p>
         </div>
       </div>
     )
