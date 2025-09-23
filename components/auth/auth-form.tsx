@@ -168,16 +168,26 @@ export function AuthForm({ userType }: AuthFormProps) {
   const onSignup: SubmitHandler<SignupValues> = async (data) => {
     setIsLoading(true)
     try {
+      console.log("[v0] Starting signup process for userType:", userType)
+      console.log("[v0] Signup data:", { ...data, password: "[REDACTED]" })
+
       const response = await fetch("/api/auth/signup", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...data, userType }),
       })
+
+      console.log("[v0] Signup response status:", response.status)
+      console.log("[v0] Signup response ok:", response.ok)
+
       const result = await response.json()
+      console.log("[v0] Signup response data:", result)
+
       if (!response.ok) throw new Error(result.error || "Something went wrong")
       toast({ title: "Signup Successful!", description: "You can now log in with your new account." })
       setActiveTab("login")
     } catch (error) {
+      console.error("[v0] Signup error:", error)
       toast({
         title: "Signup Failed",
         description: error instanceof Error ? error.message : "An unknown error occurred.",
