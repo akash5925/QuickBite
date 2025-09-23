@@ -87,7 +87,7 @@ export default function HomePage() {
               <div className="absolute inset-0 luxury-gradient rounded-3xl opacity-20 blur-3xl"></div>
               <div className="relative w-full aspect-square rounded-3xl overflow-hidden elegant-shadow">
                 <img
-                  src="https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=600&h=600&fit=crop"
+                  src="https://addictedtodates.com/wp-content/uploads/2023/09/vegan-tiramisu-500x375.jpg"
                   alt="Gourmet Cuisine"
                   className="w-full h-full object-cover"
                 />
