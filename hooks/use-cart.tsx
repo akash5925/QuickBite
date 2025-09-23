@@ -52,18 +52,18 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     try {
-      const storedCart = localStorage.getItem("foodhub-cart-simplified")
+      const storedCart = localStorage.getItem("quickbite-cart-simplified")
       if (storedCart) {
         setCartState(JSON.parse(storedCart))
       }
     } catch (error) {
       console.error("Failed to parse cart from localStorage", error)
-      localStorage.removeItem("foodhub-cart-simplified")
+      localStorage.removeItem("quickbite-cart-simplified")
     }
   }, [])
 
   useEffect(() => {
-    localStorage.setItem("foodhub-cart-simplified", JSON.stringify(cartState))
+    localStorage.setItem("quickbite-cart-simplified", JSON.stringify(cartState))
   }, [cartState])
 
   const calculateItemPrice = (basePrice: number, selectedMods: Modification[]): number => {
