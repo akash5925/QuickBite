@@ -4,7 +4,7 @@ import { useState, useEffect } from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { MapPin, Clock, DollarSign, Navigation, ExternalLink, Star } from "lucide-react"
+import { MapPin, Clock, DollarSign, Navigation, ExternalLink, Star, Utensils } from "lucide-react"
 import dynamic from "next/dynamic"
 import { useSocket } from "@/components/providers"
 import { acceptOrder, toggleDriverAvailability, completeDelivery, updateDriverLocation } from "@/app/driver/actions"
@@ -12,12 +12,12 @@ import { toast } from "sonner"
 
 const DriverMap = dynamic(() => import("@/components/tracking/driver-map"), {
   ssr: false,
-  loading: () => <div className="w-full h-full bg-gray-200 animate-pulse rounded-lg" />,
+  loading: () => <div className="w-full h-full bg-muted animate-pulse rounded-2xl" />,
 })
 
 const DriverDeliveryMap = dynamic(() => import("@/components/tracking/driver-delivery-map"), {
   ssr: false,
-  loading: () => <div className="w-full h-full bg-gray-200 animate-pulse rounded-lg" />,
+  loading: () => <div className="w-full h-full bg-muted animate-pulse rounded-2xl" />,
 })
 
 interface DriverProfile {
@@ -302,33 +302,45 @@ export function DriverDashboardContent({ initialDriver, initialStats, initialOrd
     return (
       <div className="flex items-center justify-center h-full">
         <div className="text-center">
-          <h2 className="text-2xl font-bold text-gray-400 mb-2">Driver Profile Not Found</h2>
-          <p className="text-gray-500">Please contact support to set up your driver profile.</p>
+          <h2 className="text-3xl font-serif font-bold text-muted-foreground mb-4">Driver Profile Not Found</h2>
+          <p className="text-muted-foreground text-lg">Please contact support to set up your driver profile.</p>
         </div>
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="border-b border-gray-200 bg-white shadow-sm">
-        <div className="p-6">
+    <div className="min-h-screen hero-gradient">
+      <div className="glass-effect border-b border-border elegant-shadow">
+        <div className="container-padding py-8">
           <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-3xl font-bold text-gray-900">FoodHub Driver</h1>
-              <p className="text-gray-600 mt-1">Welcome back, {driver.user.name || "Driver"}</p>
+            <div className="flex items-center space-x-6">
+              <div className="w-16 h-16 luxury-gradient rounded-3xl flex items-center justify-center elegant-shadow">
+                <Utensils className="w-8 h-8 text-white" />
+              </div>
+              <div>
+                <h1 className="text-4xl font-serif font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+                  QuickBite Driver
+                </h1>
+                <p className="text-muted-foreground text-xl mt-2">Welcome back, {driver.user.name || "Driver"}</p>
+              </div>
             </div>
-            <div className="flex items-center gap-4">
-              <Badge variant={driver.isAvailable ? "default" : "secondary"} className="px-3 py-1">
+            <div className="flex items-center gap-6">
+              <Badge
+                variant={driver.isAvailable ? "default" : "secondary"}
+                className={`px-6 py-2 text-base font-medium rounded-2xl ${
+                  driver.isAvailable ? "luxury-gradient text-white" : "bg-muted text-muted-foreground"
+                }`}
+              >
                 {driver.isAvailable ? "Online" : "Offline"}
               </Badge>
               {activeOrder && (
                 <Button
                   onClick={toggleNavigationView}
                   variant={showNavigation ? "secondary" : "default"}
-                  className="min-w-[120px]"
+                  className="quickbite-button"
                 >
-                  <Navigation className="h-4 w-4 mr-2" />
+                  <Navigation className="h-5 w-5 mr-2" />
                   {showNavigation ? "Hide Navigation" : "Show Navigation"}
                 </Button>
               )}
@@ -336,7 +348,7 @@ export function DriverDashboardContent({ initialDriver, initialStats, initialOrd
                 onClick={handleToggleAvailability}
                 variant={driver.isAvailable ? "destructive" : "default"}
                 disabled={isLoading}
-                className="min-w-[120px]"
+                className="quickbite-button"
               >
                 {isLoading ? "..." : driver.isAvailable ? "Go Offline" : "Go Online"}
               </Button>
@@ -345,20 +357,18 @@ export function DriverDashboardContent({ initialDriver, initialStats, initialOrd
         </div>
       </div>
 
-      <div className="p-6 space-y-6">
+      <div className="container mx-auto container-padding section-spacing">
         {/* Navigation Map for Active Delivery */}
         {showNavigation && activeOrder && driverLocation && (
-          <Card className="bg-white border-gray-200 shadow-lg">
-            <CardHeader className="pb-4">
+          <Card className="quickbite-card border-0 mb-8">
+            <CardHeader className="pb-6">
               <div className="flex items-center justify-between">
-                <CardTitle className="flex items-center gap-2 text-gray-900">
-                  <Navigation className="h-5 w-5 text-green-600" />
+                <CardTitle className="flex items-center gap-3 text-foreground text-2xl font-serif">
+                  <Navigation className="h-6 w-6 text-accent" />
                   Navigation to Delivery
-                  <Badge variant="outline" className="border-green-500 text-green-600 ml-2">
-                    ACTIVE DELIVERY
-                  </Badge>
+                  <Badge className="luxury-gradient text-white ml-4 px-4 py-1 rounded-2xl">ACTIVE DELIVERY</Badge>
                 </CardTitle>
-                <div className="flex gap-2">
+                <div className="flex gap-3">
                   <Button
                     size="sm"
                     variant="outline"
@@ -369,35 +379,35 @@ export function DriverDashboardContent({ initialDriver, initialStats, initialOrd
                         activeOrder.deliveryLng || undefined,
                       )
                     }
-                    className="border-blue-500 text-blue-600 hover:bg-blue-50"
+                    className="border-primary text-primary hover:bg-primary hover:text-primary-foreground quickbite-button"
                   >
-                    <ExternalLink className="h-4 w-4 mr-1" />
+                    <ExternalLink className="h-4 w-4 mr-2" />
                     Open in Google Maps
                   </Button>
                   <Button
                     size="sm"
                     onClick={handleCompleteDelivery}
                     disabled={isLoading}
-                    className="bg-green-600 hover:bg-green-700 text-white"
+                    className="luxury-gradient hover:opacity-90 text-white quickbite-button"
                   >
                     Complete Delivery
                   </Button>
                 </div>
               </div>
-              <div className="text-sm text-gray-600">
+              <div className="text-base text-muted-foreground space-y-2 mt-4">
                 <p>
-                  <strong>Restaurant:</strong> {activeOrder.restaurant.name}
+                  <strong className="text-foreground">Restaurant:</strong> {activeOrder.restaurant.name}
                 </p>
                 <p>
-                  <strong>Delivery to:</strong> {activeOrder.deliveryAddress}
+                  <strong className="text-foreground">Delivery to:</strong> {activeOrder.deliveryAddress}
                 </p>
                 <p>
-                  <strong>Order Value:</strong> ${activeOrder.total.toFixed(2)}
+                  <strong className="text-foreground">Order Value:</strong> ${activeOrder.total.toFixed(2)}
                 </p>
               </div>
             </CardHeader>
             <CardContent>
-              <div className="h-[500px] rounded-lg overflow-hidden">
+              <div className="h-[500px] rounded-3xl overflow-hidden elegant-shadow">
                 <DriverDeliveryMap
                   driverLocation={driverLocation}
                   restaurantLocation={{
@@ -414,20 +424,20 @@ export function DriverDashboardContent({ initialDriver, initialStats, initialOrd
 
         {/* Australian GPS Map - Overview */}
         {!showNavigation && (
-          <Card className="bg-white border-gray-200 shadow-lg">
-            <CardHeader className="pb-4">
-              <CardTitle className="flex items-center gap-2 text-gray-900">
-                <Navigation className="h-5 w-5 text-blue-600" />
+          <Card className="quickbite-card border-0 mb-8">
+            <CardHeader className="pb-6">
+              <CardTitle className="flex items-center gap-3 text-foreground text-2xl font-serif">
+                <Navigation className="h-6 w-6 text-primary" />
                 Australian Delivery Map
                 {isLocationEnabled && (
-                  <Badge variant="outline" className="ml-auto border-green-500 text-green-600">
+                  <Badge className="bg-accent/10 text-accent border-accent/20 ml-auto px-4 py-1 rounded-2xl">
                     GPS Active
                   </Badge>
                 )}
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="h-[400px] rounded-lg overflow-hidden">
+              <div className="h-[400px] rounded-3xl overflow-hidden elegant-shadow">
                 <DriverMap
                   driverLocation={driverLocation}
                   restaurantLocation={{
@@ -441,9 +451,9 @@ export function DriverDashboardContent({ initialDriver, initialStats, initialOrd
                 />
               </div>
               {!isLocationEnabled && driver.isAvailable && (
-                <div className="mt-4 p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
-                  <p className="text-yellow-800 text-sm">
-                    🌏 Please enable location services to see your position on the Australian delivery map
+                <div className="mt-6 p-4 bg-accent/10 border border-accent/20 rounded-2xl">
+                  <p className="text-accent text-base">
+                    Please enable location services to see your position on the Australian delivery map
                   </p>
                 </div>
               )}
@@ -451,15 +461,15 @@ export function DriverDashboardContent({ initialDriver, initialStats, initialOrd
           </Card>
         )}
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Available Orders */}
-          <Card className="bg-white border-gray-200 shadow-lg">
+          <Card className="quickbite-card border-0">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-gray-900">
-                <Clock className="h-5 w-5 text-green-600" />
+              <CardTitle className="flex items-center gap-3 text-foreground text-2xl font-serif">
+                <Clock className="h-6 w-6 text-accent" />
                 Available Orders
                 {driver.isAvailable && isConnected && (
-                  <Badge variant="outline" className="ml-auto border-green-500 text-green-600 text-xs">
+                  <Badge className="bg-accent/10 text-accent border-accent/20 ml-auto px-3 py-1 rounded-2xl text-sm">
                     LIVE
                   </Badge>
                 )}
@@ -467,44 +477,44 @@ export function DriverDashboardContent({ initialDriver, initialStats, initialOrd
             </CardHeader>
             <CardContent>
               {!driver.isAvailable ? (
-                <div className="text-center py-8 text-gray-500">
-                  <Clock className="h-12 w-12 mx-auto mb-4 opacity-50" />
-                  <p>Go online to see available orders</p>
+                <div className="text-center py-12 text-muted-foreground">
+                  <Clock className="h-16 w-16 mx-auto mb-6 opacity-50" />
+                  <p className="text-xl font-serif">Go online to see available orders</p>
                 </div>
               ) : availableOrders.length === 0 ? (
-                <div className="text-center py-8 text-gray-500">
-                  <Clock className="h-12 w-12 mx-auto mb-4 opacity-50" />
-                  <p>No orders available</p>
-                  <p className="text-sm mt-2">New orders will appear here automatically</p>
+                <div className="text-center py-12 text-muted-foreground">
+                  <Clock className="h-16 w-16 mx-auto mb-6 opacity-50" />
+                  <p className="text-xl font-serif">No orders available</p>
+                  <p className="text-base mt-3">New orders will appear here automatically</p>
                 </div>
               ) : (
-                <div className="space-y-4">
+                <div className="space-y-6">
                   {availableOrders.slice(0, 3).map((order) => (
                     <div
                       key={order.id}
-                      className="p-4 border border-gray-200 rounded-lg hover:border-blue-300 transition-colors bg-gray-50"
+                      className="p-6 border border-border rounded-2xl hover:border-primary/30 transition-all duration-300 bg-secondary/30"
                     >
-                      <div className="flex justify-between items-start mb-3">
+                      <div className="flex justify-between items-start mb-4">
                         <div>
-                          <h4 className="font-semibold text-gray-900">{order.restaurant.name}</h4>
-                          <p className="text-gray-600 text-sm flex items-center gap-1">
+                          <h4 className="font-serif font-semibold text-xl text-foreground">{order.restaurant.name}</h4>
+                          <p className="text-muted-foreground text-base flex items-center gap-2 mt-1">
                             <MapPin className="h-4 w-4" />
                             {order.restaurant.address}
                           </p>
                         </div>
-                        <Badge variant="outline" className="border-green-500 text-green-600">
+                        <Badge className="bg-accent/10 text-accent border-accent/20 px-4 py-2 text-base font-semibold">
                           ${order.total.toFixed(2)}
                         </Badge>
                       </div>
                       <div className="flex items-center justify-between">
-                        <p className="text-gray-700 text-sm">Deliver to: {order.deliveryAddress}</p>
+                        <p className="text-foreground text-base">Deliver to: {order.deliveryAddress}</p>
                         <Button
                           size="sm"
                           onClick={() => handleAcceptOrder(order.id)}
                           disabled={isLoading}
-                          className="bg-green-600 hover:bg-green-700 text-white"
+                          className="luxury-gradient hover:opacity-90 text-white quickbite-button"
                         >
-                          Accept
+                          Accept Order
                         </Button>
                       </div>
                     </div>
@@ -515,34 +525,34 @@ export function DriverDashboardContent({ initialDriver, initialStats, initialOrd
           </Card>
 
           {/* Stats */}
-          <div className="space-y-6">
+          <div className="space-y-8">
             {/* Active Delivery */}
             {activeOrder && (
-              <Card className="bg-green-50 border-green-200 shadow-lg">
+              <Card className="quickbite-card border-0 bg-accent/5">
                 <CardHeader>
-                  <CardTitle className="text-green-700">Active Delivery</CardTitle>
+                  <CardTitle className="text-accent text-2xl font-serif">Active Delivery</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <div className="space-y-3">
+                  <div className="space-y-4">
                     <div>
-                      <h4 className="font-semibold text-gray-900">{activeOrder.restaurant.name}</h4>
-                      <p className="text-green-700 text-sm">Deliver to: {activeOrder.deliveryAddress}</p>
+                      <h4 className="font-serif font-semibold text-xl text-foreground">
+                        {activeOrder.restaurant.name}
+                      </h4>
+                      <p className="text-accent text-base mt-1">Deliver to: {activeOrder.deliveryAddress}</p>
                     </div>
                     <div className="flex items-center justify-between">
-                      <Badge variant="outline" className="border-green-500 text-green-600">
+                      <Badge className="bg-accent/10 text-accent border-accent/20 px-4 py-2 text-base font-semibold">
                         ${activeOrder.total.toFixed(2)}
                       </Badge>
-                      <div className="flex gap-2">
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          onClick={toggleNavigationView}
-                          className="border-blue-500 text-blue-600 hover:bg-blue-50 bg-transparent"
-                        >
-                          <Navigation className="h-4 w-4 mr-1" />
-                          {showNavigation ? "Hide Nav" : "Navigate"}
-                        </Button>
-                      </div>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={toggleNavigationView}
+                        className="border-primary text-primary hover:bg-primary hover:text-primary-foreground quickbite-button bg-transparent"
+                      >
+                        <Navigation className="h-4 w-4 mr-2" />
+                        {showNavigation ? "Hide Nav" : "Navigate"}
+                      </Button>
                     </div>
                   </div>
                 </CardContent>
@@ -552,51 +562,51 @@ export function DriverDashboardContent({ initialDriver, initialStats, initialOrd
             {/* Performance Stats */}
             {stats && (
               <div className="grid grid-cols-2 gap-4">
-                <Card className="bg-white border-gray-200 shadow-lg">
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-sm flex items-center gap-2 text-gray-900">
-                      <DollarSign className="h-4 w-4 text-green-600" />
+                <Card className="quickbite-card border-0">
+                  <CardHeader className="pb-3">
+                    <CardTitle className="text-base flex items-center gap-2 text-foreground font-serif">
+                      <DollarSign className="h-5 w-5 text-accent" />
                       Today's Earnings
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="pt-0">
-                    <p className="text-2xl font-bold text-green-600">${stats.todaysEarnings}</p>
+                    <p className="text-3xl font-bold text-accent">${stats.todaysEarnings}</p>
                   </CardContent>
                 </Card>
 
-                <Card className="bg-white border-gray-200 shadow-lg">
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-sm flex items-center gap-2 text-gray-900">
-                      <MapPin className="h-4 w-4 text-blue-600" />
+                <Card className="quickbite-card border-0">
+                  <CardHeader className="pb-3">
+                    <CardTitle className="text-base flex items-center gap-2 text-foreground font-serif">
+                      <MapPin className="h-5 w-5 text-primary" />
                       Completed
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="pt-0">
-                    <p className="text-2xl font-bold text-blue-600">{stats.completedDeliveries}</p>
+                    <p className="text-3xl font-bold text-primary">{stats.completedDeliveries}</p>
                   </CardContent>
                 </Card>
 
-                <Card className="bg-white border-gray-200 shadow-lg">
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-sm flex items-center gap-2 text-gray-900">
-                      <Star className="h-4 w-4 text-yellow-600" />
+                <Card className="quickbite-card border-0">
+                  <CardHeader className="pb-3">
+                    <CardTitle className="text-base flex items-center gap-2 text-foreground font-serif">
+                      <Star className="h-5 w-5 text-yellow-600" />
                       Rating
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="pt-0">
-                    <p className="text-2xl font-bold text-yellow-600">{stats.averageRating}</p>
+                    <p className="text-3xl font-bold text-yellow-600">{stats.averageRating}</p>
                   </CardContent>
                 </Card>
 
-                <Card className="bg-white border-gray-200 shadow-lg">
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-sm flex items-center gap-2 text-gray-900">
-                      <Clock className="h-4 w-4 text-purple-600" />
+                <Card className="quickbite-card border-0">
+                  <CardHeader className="pb-3">
+                    <CardTitle className="text-base flex items-center gap-2 text-foreground font-serif">
+                      <Clock className="h-5 w-5 text-purple-600" />
                       Active Hours
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="pt-0">
-                    <p className="text-2xl font-bold text-purple-600">{stats.activeHours}</p>
+                    <p className="text-3xl font-bold text-purple-600">{stats.activeHours}</p>
                   </CardContent>
                 </Card>
               </div>

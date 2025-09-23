@@ -8,6 +8,7 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-playfair);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -44,76 +45,76 @@
 }
 
 :root {
-  /* Updated design tokens to match modern food delivery app aesthetic with warm peach/salmon colors */
-  --radius: 1rem;
-  --background: #ffffff;
-  --foreground: #4b5563;
-  --card: #fef2f2;
-  --card-foreground: #4b5563;
+  /* Sophisticated QuickBite design system inspired by luxury aesthetics */
+  --radius: 0.75rem;
+  --background: #faf8f5;
+  --foreground: #2c2c2c;
+  --card: #ffffff;
+  --card-foreground: #2c2c2c;
   --popover: #ffffff;
-  --popover-foreground: #4b5563;
-  --primary: #fca5a1;
-  --primary-foreground: #4b5563;
-  --secondary: #fef2f2;
-  --secondary-foreground: #4b5563;
-  --muted: #fef2f2;
-  --muted-foreground: #6b7280;
-  --accent: #dc2626;
-  --accent-foreground: #ffffff;
+  --popover-foreground: #2c2c2c;
+  --primary: #8b4513;
+  --primary-foreground: #faf8f5;
+  --secondary: #f5f1eb;
+  --secondary-foreground: #2c2c2c;
+  --muted: #f5f1eb;
+  --muted-foreground: #6b6b6b;
+  --accent: #d4af37;
+  --accent-foreground: #2c2c2c;
   --destructive: #dc2626;
   --destructive-foreground: #ffffff;
-  --border: #e5e7eb;
-  --input: #fef2f2;
-  --ring: rgba(220, 38, 38, 0.5);
-  --chart-1: #fca5a1;
-  --chart-2: #f59e0b;
-  --chart-3: #dc2626;
-  --chart-4: #fca5a1;
-  --chart-5: #f59e0b;
+  --border: #e8e2d9;
+  --input: #ffffff;
+  --ring: rgba(139, 69, 19, 0.3);
+  --chart-1: #8b4513;
+  --chart-2: #d4af37;
+  --chart-3: #cd853f;
+  --chart-4: #daa520;
+  --chart-5: #b8860b;
   --sidebar: #ffffff;
-  --sidebar-foreground: #4b5563;
-  --sidebar-primary: #fca5a1;
-  --sidebar-primary-foreground: #4b5563;
-  --sidebar-accent: #dc2626;
-  --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: #e5e7eb;
-  --sidebar-ring: rgba(220, 38, 38, 0.5);
+  --sidebar-foreground: #2c2c2c;
+  --sidebar-primary: #8b4513;
+  --sidebar-primary-foreground: #faf8f5;
+  --sidebar-accent: #d4af37;
+  --sidebar-accent-foreground: #2c2c2c;
+  --sidebar-border: #e8e2d9;
+  --sidebar-ring: rgba(139, 69, 19, 0.3);
 }
 
 .dark {
-  /* Updated dark mode tokens to maintain warm aesthetic while ensuring readability */
-  --background: #1f2937;
-  --foreground: #f9fafb;
-  --card: #374151;
-  --card-foreground: #f3f4f6;
-  --popover: #374151;
-  --popover-foreground: #f9fafb;
-  --primary: #fca5a1;
-  --primary-foreground: #1f2937;
-  --secondary: #4b5563;
-  --secondary-foreground: #f9fafb;
-  --muted: #4b5563;
-  --muted-foreground: #9ca3af;
-  --accent: #ef4444;
-  --accent-foreground: #f9fafb;
+  /* Elegant dark mode with warm undertones */
+  --background: #1a1611;
+  --foreground: #f5f1eb;
+  --card: #2a251f;
+  --card-foreground: #f5f1eb;
+  --popover: #2a251f;
+  --popover-foreground: #f5f1eb;
+  --primary: #d4af37;
+  --primary-foreground: #1a1611;
+  --secondary: #2a251f;
+  --secondary-foreground: #f5f1eb;
+  --muted: #2a251f;
+  --muted-foreground: #a39b8f;
+  --accent: #daa520;
+  --accent-foreground: #1a1611;
   --destructive: #ef4444;
-  --destructive-foreground: #f9fafb;
-  --border: #4b5563;
-  --input: #374151;
-  --ring: rgba(239, 68, 68, 0.5);
-  --chart-1: #fca5a1;
-  --chart-2: #f59e0b;
-  --chart-3: #ef4444;
-  --chart-4: #fca5a1;
-  --chart-5: #f59e0b;
-  --sidebar: #374151;
-  --sidebar-foreground: #f3f4f6;
-  --sidebar-primary: #4b5563;
-  --sidebar-primary-foreground: #f3f4f6;
-  --sidebar-accent: #ef4444;
-  --sidebar-accent-foreground: #f9fafb;
-  --sidebar-border: #4b5563;
-  --sidebar-ring: rgba(239, 68, 68, 0.5);
+  --destructive-foreground: #f5f1eb;
+  --border: #3d362c;
+  --input: #2a251f;
+  --ring: rgba(212, 175, 55, 0.3);
+  --chart-1: #d4af37;
+  --chart-2: #daa520;
+  --chart-3: #b8860b;
+  --chart-4: #cd853f;
+  --chart-5: #8b4513;
+  --sidebar: #2a251f;
+  --sidebar-foreground: #f5f1eb;
+  --sidebar-primary: #2a251f;
+  --sidebar-primary-foreground: #f5f1eb;
+  --sidebar-accent: #daa520;
+  --sidebar-accent-foreground: #1a1611;
+  --sidebar-border: #3d362c;
+  --sidebar-ring: rgba(212, 175, 55, 0.3);
 }
 
 @layer base {
@@ -121,9 +122,9 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground font-sans;
+    @apply bg-background text-foreground font-sans antialiased;
   }
-  /* Added smooth scrolling and improved typography for better user experience */
+  /* Enhanced typography and smooth interactions */
   html {
     scroll-behavior: smooth;
   }
@@ -133,24 +134,81 @@
   h4,
   h5,
   h6 {
-    @apply text-balance;
+    @apply text-balance font-serif;
   }
   p {
-    @apply text-pretty;
+    @apply text-pretty leading-relaxed;
   }
 }
 
-/* Added custom styles for food delivery app aesthetic */
+/* Sophisticated QuickBite component styles */
 @layer components {
-  .food-card {
-    @apply bg-card rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1;
+  .quickbite-card {
+    @apply bg-card rounded-2xl shadow-sm hover:shadow-lg transition-all duration-500 hover:-translate-y-1 border border-border/50;
   }
 
   .hero-gradient {
-    background: linear-gradient(135deg, #fef2f2 0%, #ffffff 50%, #fef2f2 100%);
+    background: linear-gradient(135deg, #faf8f5 0%, #f5f1eb 50%, #faf8f5 100%);
   }
 
-  .warm-gradient {
-    background: linear-gradient(135deg, #fca5a1 0%, #dc2626 100%);
+  .luxury-gradient {
+    background: linear-gradient(135deg, #8b4513 0%, #d4af37 100%);
+  }
+
+  .glass-effect {
+    @apply bg-white/80 backdrop-blur-xl border border-white/20;
+  }
+
+  .elegant-shadow {
+    box-shadow: 0 8px 32px rgba(139, 69, 19, 0.1);
+  }
+
+  .quickbite-button {
+    @apply px-8 py-4 rounded-xl font-medium transition-all duration-300 transform hover:scale-105;
+  }
+
+  .quickbite-input {
+    @apply px-4 py-3 rounded-xl border border-border bg-input focus:ring-2 focus:ring-ring focus:border-transparent transition-all duration-200;
+  }
+
+  .section-spacing {
+    @apply py-24 lg:py-32;
+  }
+
+  .container-padding {
+    @apply px-6 lg:px-8;
+  }
+}
+
+/* Custom animations for premium feel */
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.8s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 }

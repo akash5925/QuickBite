@@ -3,7 +3,7 @@
 import { useSession, signOut } from "next-auth/react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Search, User, LogOut, CreditCard, Clock, Package } from "lucide-react"
+import { Search, User, LogOut, CreditCard, Clock, Package, Utensils } from "lucide-react"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -86,42 +86,44 @@ export default function DashboardHeader() {
   }
 
   return (
-    <header className="bg-white/95 backdrop-blur-md shadow-lg border-b border-red-100 sticky top-0 z-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+    <header className="glass-effect sticky top-0 z-50 elegant-shadow">
+      <div className="max-w-7xl mx-auto container-padding">
+        <div className="flex items-center justify-between h-20">
           <div className="flex items-center">
-            <Link href="/customer/dashboard" className="flex items-center space-x-3">
-              <div className="w-10 h-10 bg-red-500 rounded-xl flex items-center justify-center shadow-lg">
-                <span className="text-white font-bold text-lg">F</span>
+            <Link href="/customer/dashboard" className="flex items-center space-x-4">
+              <div className="w-12 h-12 luxury-gradient rounded-2xl flex items-center justify-center elegant-shadow">
+                <Utensils className="w-7 h-7 text-white" />
               </div>
-              <span className="text-2xl font-bold text-gray-900">FoodHub</span>
+              <span className="text-3xl font-serif font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+                QuickBite
+              </span>
             </Link>
           </div>
 
           <div className="flex-1 max-w-2xl mx-8">
             <div className="relative">
-              <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+              <Search className="absolute left-5 top-1/2 transform -translate-y-1/2 text-muted-foreground w-5 h-5" />
               <Input
                 type="text"
-                placeholder="Search for restaurants or dishes"
-                className="pl-12 pr-4 py-3 w-full bg-gray-50 border-gray-200 focus:bg-white focus:border-red-300 transition-all text-base rounded-full shadow-sm"
+                placeholder="Search premium restaurants or gourmet dishes"
+                className="pl-14 pr-6 py-4 w-full quickbite-input text-base rounded-2xl elegant-shadow"
               />
             </div>
           </div>
 
-          <div className="flex items-center space-x-4">
+          <div className="flex items-center space-x-6">
             {isLoading ? (
-              <Skeleton className="h-10 w-36 rounded-full" />
+              <Skeleton className="h-12 w-40 rounded-2xl" />
             ) : activeOrder ? (
               <Link href={`/customer/order/${activeOrder.id}/track`}>
                 <Button
                   variant="outline"
                   size="sm"
-                  className="flex items-center space-x-2 bg-green-50 border-green-300 text-green-700 hover:bg-green-100 font-semibold shadow-sm rounded-full px-4"
+                  className="flex items-center space-x-3 bg-accent/10 border-accent text-accent hover:bg-accent hover:text-accent-foreground font-semibold elegant-shadow rounded-2xl px-6 py-3"
                 >
-                  <Package className="w-4 h-4" />
+                  <Package className="w-5 h-5" />
                   <span>Track Order</span>
-                  <span className="text-xs bg-green-200 px-2 py-0.5 rounded-full">
+                  <span className="text-xs bg-accent/20 px-3 py-1 rounded-full">
                     {activeOrder.status.replace("_", " ")}
                   </span>
                 </Button>
@@ -134,62 +136,64 @@ export default function DashboardHeader() {
               <DropdownMenuTrigger asChild>
                 <Button
                   variant="ghost"
-                  className="relative h-10 w-10 rounded-full ring-2 ring-transparent hover:ring-red-200 transition-all"
+                  className="relative h-12 w-12 rounded-2xl ring-2 ring-transparent hover:ring-primary/30 transition-all duration-300"
                 >
-                  <Avatar className="h-9 w-9 shadow-md">
+                  <Avatar className="h-10 w-10 elegant-shadow">
                     <AvatarImage src={session?.user?.image || ""} alt={session?.user?.name || ""} />
-                    <AvatarFallback className="bg-red-500 text-white font-semibold">
+                    <AvatarFallback className="luxury-gradient text-white font-semibold text-lg">
                       {session?.user?.name?.charAt(0).toUpperCase() || "U"}
                     </AvatarFallback>
                   </Avatar>
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent
-                className="w-64 bg-white border-gray-200 shadow-xl rounded-2xl"
+                className="w-72 quickbite-card border-0 elegant-shadow rounded-3xl"
                 align="end"
                 forceMount
               >
-                <DropdownMenuLabel className="font-normal p-4">
-                  <div className="flex flex-col space-y-1">
-                    <p className="text-sm font-semibold leading-none text-gray-900">{session?.user?.name || "User"}</p>
-                    <p className="text-xs leading-none text-gray-600">{session?.user?.email}</p>
+                <DropdownMenuLabel className="font-normal p-6">
+                  <div className="flex flex-col space-y-2">
+                    <p className="text-lg font-serif font-semibold leading-none text-foreground">
+                      {session?.user?.name || "User"}
+                    </p>
+                    <p className="text-sm leading-none text-muted-foreground">{session?.user?.email}</p>
                   </div>
                 </DropdownMenuLabel>
-                <DropdownMenuSeparator className="bg-gray-100" />
+                <DropdownMenuSeparator className="bg-border" />
                 <DropdownMenuItem asChild>
                   <Link
                     href="/customer/profile"
-                    className="flex items-center cursor-pointer p-3 hover:bg-gray-50 rounded-lg mx-2"
+                    className="flex items-center cursor-pointer p-4 hover:bg-secondary rounded-2xl mx-3 transition-colors"
                   >
-                    <User className="mr-3 h-4 w-4 text-gray-600" />
-                    <span className="text-gray-900">Profile</span>
+                    <User className="mr-4 h-5 w-5 text-muted-foreground" />
+                    <span className="text-foreground font-medium">Profile</span>
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
                   <Link
                     href="/customer/profile/orders"
-                    className="flex items-center cursor-pointer p-3 hover:bg-gray-50 rounded-lg mx-2"
+                    className="flex items-center cursor-pointer p-4 hover:bg-secondary rounded-2xl mx-3 transition-colors"
                   >
-                    <Clock className="mr-3 h-4 w-4 text-gray-600" />
-                    <span className="text-gray-900">Order History</span>
+                    <Clock className="mr-4 h-5 w-5 text-muted-foreground" />
+                    <span className="text-foreground font-medium">Order History</span>
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
                   <Link
                     href="/customer/profile/payment"
-                    className="flex items-center cursor-pointer p-3 hover:bg-gray-50 rounded-lg mx-2"
+                    className="flex items-center cursor-pointer p-4 hover:bg-secondary rounded-2xl mx-3 transition-colors"
                   >
-                    <CreditCard className="mr-3 h-4 w-4 text-gray-600" />
-                    <span className="text-gray-900">Payment Methods</span>
+                    <CreditCard className="mr-4 h-5 w-5 text-muted-foreground" />
+                    <span className="text-foreground font-medium">Payment Methods</span>
                   </Link>
                 </DropdownMenuItem>
-                <DropdownMenuSeparator className="bg-gray-100" />
+                <DropdownMenuSeparator className="bg-border" />
                 <DropdownMenuItem
-                  className="text-red-600 cursor-pointer p-3 hover:bg-red-50 rounded-lg mx-2 mb-2"
+                  className="text-destructive cursor-pointer p-4 hover:bg-destructive/10 rounded-2xl mx-3 mb-3 transition-colors"
                   onClick={handleSignOut}
                 >
-                  <LogOut className="mr-3 h-4 w-4" />
-                  <span>Sign out</span>
+                  <LogOut className="mr-4 h-5 w-5" />
+                  <span className="font-medium">Sign out</span>
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
